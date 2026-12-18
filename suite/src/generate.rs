@@ -2879,7 +2879,7 @@ pub const FAMILIES: &[Family] = &[
     },
     Family {
         name: "fillet-analytic-pairs-off-axis",
-        version: 4,
+        version: 5,
         count: 8,
         draw: |r| pairs::analytic_pairs_off_axis(r, true),
     },
@@ -9984,13 +9984,13 @@ mod tests {
     fn the_default_seed_draws_the_same_ids_on_every_platform() {
         let ids: Vec<String> = cases(1).into_iter().map(|c| c.id).collect();
         let got = format!("{:016x}", fnv(&ids.join("\n")));
-        if got != "b0520a845b583004" {
+        if got != "ed667ae4585bd1dc" {
             // Every id, so a run elsewhere can be compared with this one case by case.
             for id in &ids {
                 eprintln!("id {id}");
             }
         }
-        assert_eq!(got, "b0520a845b583004");
+        assert_eq!(got, "ed667ae4585bd1dc");
     }
 
     #[test]
